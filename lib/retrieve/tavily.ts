@@ -12,7 +12,7 @@ export async function searchWeb(queries: string[]): Promise<{ docs: SourceDoc[];
   if (!key) {
     throw new ResearchError(
       "missing-key",
-      "TAVILY_API_KEY yok. Ücretsiz Researcher anahtarını .env.local dosyasına ekleyin. Kullandıkça öde kapalı kalsın.",
+      "Araştırma şu an hazır değil.",
     );
   }
 

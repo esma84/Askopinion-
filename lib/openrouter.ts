@@ -31,7 +31,7 @@ export async function complete(system: string, user: string): Promise<{ text: st
   if (!key) {
     throw new ResearchError(
       "missing-key",
-      "OPENROUTER_API_KEY yok. Ücretsiz anahtarı .env.local dosyasına ekleyin.",
+      "Araştırma şu an hazır değil.",
     );
   }
 

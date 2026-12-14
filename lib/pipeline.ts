@@ -115,7 +115,7 @@ export async function research(input: ResearchInput): Promise<ResearchReport> {
   if (missing.length) {
     throw new ResearchError(
       "missing-key",
-      `${missing.join(" ve ")} yok. İkisini de .env.local içine yazın. Tavily’de kullandıkça öde kapalı kalsın.`,
+      "Araştırma şu an hazır değil.",
     );
   }
 

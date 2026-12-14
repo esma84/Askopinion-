@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import type { Stage } from "@/lib/types";
 
 const stages: { id: Stage; label: string }[] = [
@@ -23,7 +23,6 @@ function nicheIsBareAi(value: string): boolean {
 
 export function ResearchForm() {
   const router = useRouter();
-  const [missing, setMissing] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [idea, setIdea] = useState("");
@@ -33,13 +32,6 @@ export function ResearchForm() {
   const [stage, setStage] = useState<Stage>("fikir");
 
   const bareAi = nicheIsBareAi(niche);
-
-  useEffect(() => {
-    fetch("/api/research")
-      .then((response) => response.json())
-      .then((data: { missing?: string[] }) => setMissing(data.missing ?? []))
-      .catch(() => setMissing([]));
-  }, []);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
@@ -74,11 +66,6 @@ export function ResearchForm() {
         </ul>
       </section>
       <section className="panel">
-        {missing.length > 0 && (
-          <div className="notice">
-            Şu anahtarlar .env.local içinde yok: {missing.join(", ")}. Örnek adlar .env.example dosyasında. İkisi de ücretsiz hesap; Tavily’de kullandıkça ödeyi açma.
-          </div>
-        )}
         {error && <div className="notice">{error}</div>}
         <form onSubmit={onSubmit}>
           <label>
