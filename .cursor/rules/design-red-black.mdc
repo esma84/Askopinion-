@@ -1,0 +1,39 @@
+---
+description: amanX StartupWin arayüzü modern kırmızı ve siyah paleti kullanır
+alwaysApply: true
+---
+
+# Kırmızı ve siyah tasarım
+
+Bu projenin görünen arayüzü siyah zemin ve kırmızı vurgu kullanır. Yeni ekran, bileşen veya stil eklerken bu paletin dışına çıkma.
+
+## Renkler
+
+- Zemin: `#0a0a0a`
+- Yüzey / kart: `#141414`
+- İnce ayırıcı: `#2a2a2a`
+- Metin: `#f4f4f5`
+- İkincil metin: `#a1a1aa`
+- Vurgu kırmızısı: `#e10600`
+- Küçük metin ve bağlantı: `#ff3b30` (siyah zeminde okunan kırmızı)
+- Kırmızı üzerine metin: `#ffffff`
+- Odak halkası: `#e10600`
+
+Beyaz sayfa, mavi birincil buton, mor gradyan veya gri “varsayılan Tailwind” teması kullanma.
+
+## Uygulama
+
+- Birincil buton dolgusu `#e10600`, metni beyaz, hover’da biraz daha koyu kırmızı (`#b50500`).
+- Kartlar `#141414` zemin, `1px solid #2a2a2a`. Önemli kartın sol kenarı `#e10600`.
+- Bağlantılar kırmızı. Ziyaret edilmiş link için mor kullanma.
+- Durum renkleri şartsa kırmızının açıklık tonunu kullan; yeşil veya mavi rozet ekleme.
+
+```css
+/* ❌ BAD */
+button { background: #2563eb; color: white; }
+body { background: #ffffff; color: #111827; }
+
+/* ✅ GOOD */
+button { background: #e10600; color: #ffffff; }
+body { background: #0a0a0a; color: #f4f4f5; }
+```
